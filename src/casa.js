@@ -336,9 +336,9 @@ export function construir(H) {
       cadeiraDT3(1.96, 7.42, 90, .4);
       TV(2.9, 1.35, z0, .88, .51, 'z+', 'TV do quarto'); });
     rolo(x0 + .06, Z(1036.2) - .08, Z(1186.4) + .08, 2.36, 1.3, 'persiana do quarto', .6);
-    const pr = m.areiaClara; box(pr, 1.593, 2.349, 1.42, 1.445, z1 - .24, z1 - .003, { solid: false }); books(1.66, 1.445, z1 - .11, 11); livroDeitado(2.16, 1.445, z1 - .12, 2, .2); lathe(m.rosa, 2.16, 1.498, z1 - .12, [[0, 0], [.035, 0], [.055, .04], [.05, .08], [.018, .1], [.022, .13], [.019, .13], [.015, .1], [0, .09]]); planta(2.16, 1.6, z1 - .12, 6, .2, { l: .08, w: .05 });
-    const deco = y => { quadro(m.bot1, 2.9, y + .25, z1 - .05, .34, .48, 'z-', m.pinho); quadro(m.bot2, 2.5, y + .25, z1 - .05, .34, .48, 'z-', m.pinho); for (const x of [3.85, 3.6]) { cyl(m.louca, x, y, z1 - .13, .09, .07, { seg: 40 }); cyl(m.areia, x, y + .07, z1 - .13, .093, .016, { seg: 40 }); } };
-    group('opt:casal:A', () => { box(pr, 2.35, 4.12, 1.63, 1.655, z1 - .24, z1 - .003, { solid: false }); deco(1.655); }); group('opt:casal:B', () => { at(4.12, 0, z1 - .003, 180, () => cab(1.77, .4, .3, 1.56, { mat: m.areia, doors: 4, label: 'armário aéreo do casal', fill: (w, h, d, y) => { for (let i = 0; i < 6; i++) dobradas(.2 + i * .28, y + .02, .15, 5, .22); } })); deco(1.96); }); }
+    // armários aéreos na parede inteira; o canto da janela fica fechado para a porta não bater na persiana
+    { const y = 1.56, h = H - .14 - y, a = 1.53, b = 4.31; at(b, 0, z1 - .003, 180, () => cab(b - a, h, .32, y, { mat: m.areia, doors: 6, shelves: 1, label: 'armário aéreo do casal', fill: () => { for (const [q, n] of [[y + .02, 5], [y + h / 2 + .01, 4]]) for (let i = 0; i < 9; i++) dobradas(.2 + i * .295, q, .15, n, .22); } }));
+      for (const [p, q] of [[x0 + .002, a], [b, x1 - .002]]) box(m.areia, p, q, y, y + h, z1 - .323, z1 - .303, { solid: false }); } }
 
   // =============================================================== CLOSET (sugestão — não está no projeto da arquiteta)
   { const A = m.areiaClara, L = m.freijo, z0 = k.zQ0, x1 = k.xEnt, w = Z(1155.1) - z0, D = .5, h = H - .02;
