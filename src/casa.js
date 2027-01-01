@@ -317,8 +317,8 @@ export function construir(H) {
     // home office
     box(m.freijo, x0 + .001, 1.943, .735, .77, z0 + .001, 9.36, { grain: 'z', r: .003 }); box(m.freijo, x0 + .001, 1.9, 0, .735, z0 + .002, z0 + .03, { grain: 'y' }); box(m.areia, x0 + .002, x0 + .03, .6, .735, z0 + .03, 9.35);
     monitor32(1.53, .77, 7.4, 90); laptop(1.68, .77, nicho ? 8.17 : 8.0, 90, 'notebook'); impressoraA4(1.72, .77, nicho ? 9.09 : 8.45, 90);
-    // A1 de lado: 19,8 cm livres atrás e 9 cm à frente (wiki da Bambu Lab); no nicho, portas ripadas para ventilar
-    if (nicho) at(x0 + .002, 0, 9.35, 90, () => cab(.75, .655, .52, .08, { mat: m.areia, doors: 2, slat: 1, label: 'nicho da impressora 3D', fill: () => at(0, 0, 0, -90, () => at(-x0 - .002, 0, -9.35, 0, () => impressoraA1(1.68, .098, 8.93, 180))) })); else impressoraA1(1.69, .77, 8.962, 180);
+    // A1 de lado: 19,8 cm livres atrás e 9 cm à frente (wiki da Bambu Lab); nicho aberto, sem portas
+    if (nicho) at(x0 + .002, 0, 9.35, 90, () => cab(.75, .655, .54, .08, { mat: m.areia, doors: 0, ins: m.areia, fill: () => at(0, 0, 0, -90, () => at(-x0 - .002, 0, -9.35, 0, () => impressoraA1(1.68, .098, 8.93, 180))) })); else impressoraA1(1.69, .77, 8.962, 180);
     };
     group('opt:quarto:A', () => { cama(); import_colisor(2.538, 3.918, 7.47, 9.35);
     soft(m.boucle, 3.238, .0005, 7.72, 1.937, .014, 1.27, { r: .006, n: 20 });
