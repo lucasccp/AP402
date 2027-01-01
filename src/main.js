@@ -34,7 +34,7 @@ async function init() {
   orbit = new OrbitControls(camera, renderer.domElement); orbit.enableDamping = true; orbit.maxPolarAngle = 1.45; orbit.minDistance = 1.5; orbit.maxDistance = 30; orbit.target.set(2.95, .6, 4.75); api.orbit = orbit;
   for (const a of actions) { a.cur = a.open ? 1 : 0; a.tgt = a.cur; if (a.kind !== 'custom') apply(a); }
   marca('bvh'); log('Acendendo as luzes…'); await tick(); setupLights(); setupMirrors(); setupPost(); resize(); addEventListener('resize', resize);
-  for (const [g] of Object.entries(OPCOES)) setOpt(g, store.get('opt:' + g, OPCOES[g].ini), true);
+  for (const [g] of Object.entries(OPCOES)) setOpt(g, store.get(chave(g), OPCOES[g].ini), true);
   fundos.dia = GERAR ? sky('dia') : await vista('vista_dia'); setHora('dia', true); montarUI(api, ctl); setModo('maquete', true);
   log('Preparando os cômodos…'); await tick(); pmrem = new THREE.PMREMGenerator(renderer); bakeAll(); marca('luz'); await tick(); { const p = camera.position.clone(), q = camera.quaternion.clone(); setModo('dentro', true); chegando = false; tw = null; fundo(); camera.position.set(4.9, 1.5, 3.6); camera.lookAt(1, 1.2, 2.6); camera.updateMatrixWorld();
     // desenha tudo uma vez, inclusive o que está fora de vista, para não travar ao entrar nos cômodos
@@ -208,8 +208,9 @@ function setCotas(v) { st.cotas = v; limpa('pl'); if (v) { const y = .035; for (
 function medir(p) { scene.add(linhas); if (!trP) { limpa('tr'); trP = p.clone(); seg(p, p.clone().add(new THREE.Vector3(0, .001, 0)), '1º ponto', 'tr', 0x1d6f6a); } else { limpa('tr'); seg(trP, p, trP.distanceTo(p).toFixed(2).replace('.', ',') + ' m', 'tr', 0x1d6f6a); trP = null; } wake(); }
 const pv = new THREE.Vector3(); function etiquetas() { for (const e of etiq) { pv.copy(e.p).project(camera); const v = pv.z < 1 && Math.abs(pv.x) < 1.1 && Math.abs(pv.y) < 1.1; e.el.style.display = v ? '' : 'none'; if (v) e.el.style.transform = `translate(-50%,-50%) translate(${(pv.x + 1) / 2 * innerWidth}px,${(1 - pv.y) / 2 * innerHeight}px)`; } }
 // ------------------------------------------------ opções do projeto
-const posAbajur = () => (api.abajures || []).forEach(([l, p], i) => st.opt.quarto === 'B' ? l.position.set(4.18, 1.1, i ? 7.865 : 9.19) : st.opt.quarto === 'C' ? l.position.set(i ? 2.86 : 4.2, 1.13, 9.25) : l.position.copy(p));
-function setOpt(g, v, quiet) { st.opt[g] = v; store.set('opt:' + g, v); root.traverse(o => { if (o.name.startsWith('opt:' + g + ':')) o.visible = o.name.endsWith(':' + v); }); if (g === 'quarto') posAbajur(); if (!quiet) { shadows(); wake(); ctl.refresh?.(); if (g === 'quarto' && st.modo === 'dentro' && st.sala === 'casal') irPara('casal', 0); } }
+const chave = g => 'opt:' + (g === 'quarto' ? 'quarto2' : g); // chave nova: quem já abriu o site passa a ver a disposição padrão atual
+const posAbajur = () => (api.abajures || []).forEach(([l, p], i) => st.opt.quarto === 'B' ? l.position.set(4.18, 1.1, i ? 7.865 : 9.19) : l.position.copy(p));
+function setOpt(g, v, quiet) { st.opt[g] = v; store.set(chave(g), v); root.traverse(o => { if (o.name.startsWith('opt:' + g + ':')) o.visible = o.name.endsWith(':' + v); }); if (g === 'quarto') posAbajur(); if (!quiet) { shadows(); wake(); ctl.refresh?.(); if (g === 'quarto' && st.modo === 'dentro' && st.sala === 'casal') irPara('casal', 0); } }
 // ------------------------------------------------ laço
 let last = performance.now(), nSh = 0, med = 25, nMov = 0;
 function frame() {
