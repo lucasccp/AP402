@@ -165,7 +165,6 @@ export function construir(H) {
     shape(m.freijo, o, .026, 5.33, 1.22, k.zS - .034, { bevel: .003 }); at(5.33, 1.22, k.zS - .018, 180, () => shape(m.espelhoH, pill(w, h), .002, 0, 0, 0)); }
   for (const [x, y, r] of [[4.93, 1.43, .034], [4.76, 1.32, .022], [4.6, 1.55, .034]]) { cyl(m.freijo, x, y, k.zS - .022, r, .03, { axis: 'z' }); cyl(m.freijo, x, y, k.zS - .008, r * .45, .016, { axis: 'z' }); }
   { const z = k.zS - .045; soft(m.pretoBrilho, 4.93, .82, z, .24, .2, .07, { r: .035, puffz: .012, wrinkle: .004 }); tube(m.pretoFosco, [[4.835, .98, z], [4.915, 1.455, z + .01], [4.945, 1.455, z + .01], [5.025, .98, z]], .006, { smooth: true, tension: .2 }); }
-  for (const [x, z, r, h] of [[4.79, 4.07, .19, .62], [4.5, 4.12, .135, .5]]) { cyl(m.marmore, x, h, z, r, .018, { seg: 48 }); cyl(m.pretoFosco, x, 0, z, .009, h + (r > .15 ? .07 : 0)); cyl(m.pretoFosco, x, 0, z, r * .68, .012, { seg: 40 }); }
 
   // =============================================================== COZINHA
   const cz = k.zT, cx = k.xCozE;
@@ -314,10 +313,12 @@ export function construir(H) {
     drape(m.linhoClaro, bx, .565, 8.16, bw + .05, 1.36, .3, .3, { amp: .018, freq: 3.2, t: .035, fold: .005, nz: 60 }); drape(m.verde, bx, .626, 8.02, bw + .15, .5, .4, .45, { amp: .016, freq: 4, t: .014, fold: .007, wave: .05, nz: 44 });
     for (const s of [-1, 1]) { pillow(m.lencol, bx + s * .335, .72, 9.2, .62, .46, .2, { rx: -.35 }); pillow(m.verde, bx + s * .29, .74, 9.03, .46, .44, .17, { rx: -.4, ry: s * .08 }); } pillow(m.verdeClaro, bx, .73, 8.9, .44, .42, .16, { rx: -.42, rz: .05 });
     };
-    const bancada = () => {
+    const bancada = nicho => {
     // home office
     box(m.freijo, x0 + .001, 1.943, .735, .77, z0 + .001, 9.36, { grain: 'z', r: .003 }); box(m.freijo, x0 + .001, 1.9, 0, .735, z0 + .002, z0 + .03, { grain: 'y' }); box(m.areia, x0 + .002, x0 + .03, .6, .735, z0 + .03, 9.35);
-    monitor32(1.53, .77, 7.4, 90); laptop(1.68, .77, 8.0, 90, 'notebook'); impressoraA4(1.72, .77, 8.45, 90); impressoraA1(1.69, .77, 8.962, 180); // A1 de lado: 19,8 cm livres atrás e 9 cm à frente (wiki da Bambu Lab)
+    monitor32(1.53, .77, 7.4, 90); laptop(1.68, .77, nicho ? 8.17 : 8.0, 90, 'notebook'); impressoraA4(1.72, .77, nicho ? 9.09 : 8.45, 90);
+    // A1 de lado: 19,8 cm livres atrás e 9 cm à frente (wiki da Bambu Lab); no nicho, portas ripadas para ventilar
+    if (nicho) at(x0 + .002, 0, 9.35, 90, () => cab(.75, .655, .52, .08, { mat: m.areia, doors: 2, slat: 1, label: 'nicho da impressora 3D', fill: () => at(0, 0, 0, -90, () => at(-x0 - .002, 0, -9.35, 0, () => impressoraA1(1.68, .098, 8.93, 180))) })); else impressoraA1(1.69, .77, 8.962, 180);
     };
     group('opt:quarto:A', () => { cama(); import_colisor(2.538, 3.918, 7.47, 9.35);
     soft(m.boucle, 3.238, .0005, 7.72, 1.937, .014, 1.27, { r: .006, n: 20 });
@@ -331,8 +332,7 @@ export function construir(H) {
       for (let i = 0; i < 4; i++) box(m.freijo, x1 - .035, x1 - .004, 0, 1.12, 7.79 + i * .393 + .002, 7.79 + (i + 1) * .393 - .002, { grain: 'y', r: .002, solid: false });
       box(m.freijo, 4.1, x1 - .003, .5, .53, 7.765, 7.945, { r: .003, solid: false }); livroDeitado(4.22, .53, 7.855, 2, .14); soft(m.boucle, 3.2, .0005, 7.62, 1.3, .014, .58, { r: .006, n: 14 });
       for (const z of [7.865, 9.19]) { cyl(m.ouro, x1 - .03, 1.25, z, .035, .02, { axis: 'x' }); tube(m.ouro, [[x1 - .03, 1.25, z], [x1 - .11, 1.25, z], [x1 - .13, 1.21, z]], .006); cyl(m.ouro, x1 - .13, 1.14, z, .032, .075, { r2: .02 }); sph(m.abajur, x1 - .13, 1.143, z, .02); }
-      bancada();
-      at(x0 + .002, 0, 9.35, 90, () => cab(.6, .635, .5, .1, { mat: m.areia, drawers: [.3, .3, .4], cava: 1, label: 'gaveta da bancada', dfill: (a, b, y) => livroDeitado((a + b) / 2, y, .2, 2) }));
+      bancada(true);
       cadeiraDT3(1.96, 7.42, 90, .4); cadeiraDT3(1.9, 8.17, 90, .12);
       TV(2.9, 1.35, z0, .88, .51, 'z+', 'TV do quarto'); });
     rolo(x0 + .06, Z(1036.2) - .08, Z(1186.4) + .08, 2.36, 1.3, 'persiana do quarto', .6);
