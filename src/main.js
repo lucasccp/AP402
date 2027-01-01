@@ -170,7 +170,7 @@ function setModo(m, quiet) { if (m === 'predio' && !predio) return montarPredio(
 }
 function voar(p, t, fov, quiet) { orbit.enabled = false; const asp = Math.max(1, 1.55 / (innerWidth / innerHeight)); const T = new THREE.Vector3(...t), P = new THREE.Vector3(...p).sub(T).multiplyScalar(asp).add(T); tw = { k: quiet ? 1 : 0, dur: 1.3, p0: camera.position.clone(), p1: P, q0: camera.quaternion.clone(), q1: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(P, T, UP)), f0: camera.fov, f1: fov, fim: () => { orbit.target.copy(T); orbit.enabled = st.modo !== 'dentro'; orbit.update(); } }; }
 function irPara(id, v = 0) {
-  const c = COMODOS.find(r => r.id === id), s = (c.camsB && st.opt.quarto === 'B' ? c.camsB : c.cams)[v % c.cams.length]; st.sala = id; st.vista = v % c.cams.length; if (st.modo !== 'dentro') setModo('dentro');
+  const c = COMODOS.find(r => r.id === id), s = (c['cams' + st.opt.quarto] || c.cams)[v % c.cams.length]; st.sala = id; st.vista = v % c.cams.length; if (st.modo !== 'dentro') setModo('dentro');
   const [y, pi] = ang(s[0], s[1]); const k = innerWidth < innerHeight ? 1.18 : 1; tw = { k: 0, dur: 1.5, p0: camera.position.clone(), p1: new THREE.Vector3(...s[0]), q0: camera.quaternion.clone(), q1: new THREE.Quaternion().setFromEuler(new THREE.Euler(pi, y, 0, 'YXZ')), f0: camera.fov, f1: Math.min(85, (s[2] || 68) * k), fim: () => { cam.p.copy(tw.p1); cam.yaw = y; cam.pitch = pi; cam.fov = tw.f1; st.olho = s[0][1]; ctl.refresh?.(); } }; wake(); ctl.refresh?.();
 }
 const livre = (x, z) => { const r = .17; if (x < .2 || x > 5.72 || z < .2 || z > 9.37) return false; for (const [a, b, c, d, o] of colliders) if (x > a - r && x < b + r && z > c - r && z < d + r && (!o || o.endsWith(':' + st.opt[o.split(':')[1]]))) return false; return true; };
@@ -208,7 +208,7 @@ function setCotas(v) { st.cotas = v; limpa('pl'); if (v) { const y = .035; for (
 function medir(p) { scene.add(linhas); if (!trP) { limpa('tr'); trP = p.clone(); seg(p, p.clone().add(new THREE.Vector3(0, .001, 0)), '1º ponto', 'tr', 0x1d6f6a); } else { limpa('tr'); seg(trP, p, trP.distanceTo(p).toFixed(2).replace('.', ',') + ' m', 'tr', 0x1d6f6a); trP = null; } wake(); }
 const pv = new THREE.Vector3(); function etiquetas() { for (const e of etiq) { pv.copy(e.p).project(camera); const v = pv.z < 1 && Math.abs(pv.x) < 1.1 && Math.abs(pv.y) < 1.1; e.el.style.display = v ? '' : 'none'; if (v) e.el.style.transform = `translate(-50%,-50%) translate(${(pv.x + 1) / 2 * innerWidth}px,${(1 - pv.y) / 2 * innerHeight}px)`; } }
 // ------------------------------------------------ opções do projeto
-const posAbajur = () => (api.abajures || []).forEach(([l, p], i) => st.opt.quarto === 'B' ? l.position.set(4.18, 1.1, i ? 7.865 : 9.19) : l.position.copy(p));
+const posAbajur = () => (api.abajures || []).forEach(([l, p], i) => st.opt.quarto === 'B' ? l.position.set(4.18, 1.1, i ? 7.865 : 9.19) : st.opt.quarto === 'C' ? l.position.set(i ? 2.86 : 4.2, 1.13, 9.25) : l.position.copy(p));
 function setOpt(g, v, quiet) { st.opt[g] = v; store.set('opt:' + g, v); root.traverse(o => { if (o.name.startsWith('opt:' + g + ':')) o.visible = o.name.endsWith(':' + v); }); if (g === 'quarto') posAbajur(); if (!quiet) { shadows(); wake(); ctl.refresh?.(); if (g === 'quarto' && st.modo === 'dentro' && st.sala === 'casal') irPara('casal', 0); } }
 // ------------------------------------------------ laço
 let last = performance.now(), nSh = 0, med = 25, nMov = 0;
