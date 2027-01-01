@@ -21,6 +21,8 @@ const base = mkTarget(root, new THREE.Vector3()); cur = base;
 export function group(name, fn) {
   const p = cur, t = mkTarget(p.g, new THREE.Vector3()); t.g.name = name; t.moving = p.moving; cur = t; fn(t.g); cur = p; return t.g;
 }
+// opção a que a peça pertence (colisão só vale com a opção visível)
+export const optDe = () => { for (let g = cur.g; g; g = g.parent) if (g.name && g.name.startsWith('opt:')) return g.name; };
 // referencial local: x,z no mundo + rotação em Y (graus)
 export function at(x, y, z, rot, fn) {
   const p = M.clone();
@@ -82,7 +84,7 @@ export function box(mat, x0, x1, y0, y1, z0, z1, o = {}) {
   const g = r > 0 && Math.min(w, h, d) > r * 2.2 ? new RoundedBoxGeometry(w, h, d, o.seg || (r > .008 ? 3 : 1), r) : new THREE.BoxGeometry(w, h, d);
   g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); emit(g, mat, o);
   if (o.solid !== false && !cur.moving && y0 < 1.3 && y1 > .2) {
-    const a = world(x0, 0, z0), b = world(x1, 0, z1); colliders.push([Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.z, b.z), Math.max(a.z, b.z)]);
+    const a = world(x0, 0, z0), b = world(x1, 0, z1); colliders.push([Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.z, b.z), Math.max(a.z, b.z), optDe()]);
   }
 }
 export function cyl(mat, x, y, z, r, h, o = {}) { // base em y
