@@ -93,7 +93,7 @@ mk('folha', { color: 0x4d7a3a, roughness: .5, side: THREE.DoubleSide }, [1, 1]);
 const gl = (n, c, op) => { const m = mk(n, { color: c, roughness: .02, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide }, [1, 1], { env: 1, glass: 1, noShadow: 1 }); return m; };
 gl('vidro', 0xf4fbfa, .09); gl('vidroTom', 0xbfc9c6, .25); gl('garrafaV', 0x3f6b3a, .7); gl('garrafaA', 0xb5651d, .75); gl('garrafaC', 0xdcecf2, .35);
 mk('persianaT', { color: 0xf3efe7, map: tLin, roughness: .95, transparent: true, opacity: .8, side: THREE.DoubleSide }, [.12, .12], { noShadow: 1 });
-mk('nylon', { color: 0x1d1d1f, roughness: .55 }, [1, 1], { env: 1 }); mk('telaDT3', { color: 0x19191b, roughness: .9, transparent: true, opacity: .8, side: THREE.DoubleSide }, [1, 1]);
+mk('cinzaA1', { color: 0xbfc0c0, roughness: .5 }, [1, 1], { env: 1 }); mk('nylon', { color: 0x1d1d1f, roughness: .55 }, [1, 1], { env: 1 }); mk('telaDT3', { color: 0x19191b, roughness: .9, transparent: true, opacity: .8, side: THREE.DoubleSide }, [1, 1]);
 mk('agua', { color: 0xdff2f8, roughness: .02, transparent: true, opacity: .45 }, [1, 1], { glass: 1, noShadow: 1, env: 1 });
 // emissivos: userData.e = intensidade nominal
 const em = (n, c, e, o = {}) => { const m = mk(n, { color: o.map ? 0x000000 : 0x222222, emissive: c, emissiveIntensity: e, emissiveMap: o.map || null, roughness: .4 }, [1, 1], { noShadow: 1, e, circ: o.circ }); return m; };
