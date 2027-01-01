@@ -327,14 +327,14 @@ export function construir(H) {
     at(2.41, 0, 9.36, 180, () => cab(.45, .5, .385, .06, { mat: m.areia, drawers: [.5, .5], cava: 1, label: 'gaveta da cabeceira', dfill: (a, b, y) => livroDeitado((a + b) / 2, y, .2, 2) })); livroDeitado(2.13, .56, 9.18, 2, .19);
     bancada();
     cadeiraDT3(2.02, 7.42, 90, .1); cadeiraDT3(2.02, 8.17, 90, .1);
-    TV(2.95, 1.35, z0, .88, .51, 'z+', 'TV do quarto'); });
+ });
     group('opt:quarto:B', () => { at(4.31, 0, 8.645, 90, () => at(-3.228, 0, -9.35, 0, cama)); import_colisor(2.43, 4.31, 7.955, 9.335);
       for (let i = 0; i < 4; i++) box(m.freijo, x1 - .035, x1 - .004, 0, 1.12, 7.79 + i * .393 + .002, 7.79 + (i + 1) * .393 - .002, { grain: 'y', r: .002, solid: false });
       box(m.freijo, 4.1, x1 - .003, .5, .53, 7.765, 7.945, { r: .003, solid: false }); livroDeitado(4.22, .53, 7.855, 2, .14); soft(m.boucle, 3.2, .0005, 7.62, 1.3, .014, .58, { r: .006, n: 14 });
       for (const z of [7.865, 9.19]) { cyl(m.ouro, x1 - .03, 1.25, z, .035, .02, { axis: 'x' }); tube(m.ouro, [[x1 - .03, 1.25, z], [x1 - .11, 1.25, z], [x1 - .13, 1.21, z]], .006); cyl(m.ouro, x1 - .13, 1.14, z, .032, .075, { r2: .02 }); sph(m.abajur, x1 - .13, 1.143, z, .02); }
       bancada(true);
       cadeiraDT3(1.96, 7.42, 90, .4);
-      TV(2.9, 1.35, z0, .88, .51, 'z+', 'TV do quarto'); });
+ });
     rolo(x0 + .06, Z(1036.2) - .08, Z(1186.4) + .08, 2.36, 1.3, 'persiana do quarto', .6);
     // armários aéreos na parede inteira; o canto da janela fica fechado para a porta não bater na persiana
     { const y = 1.56, h = H - .14 - y, a = 1.53, b = 4.31; at(b, 0, z1 - .003, 180, () => cab(b - a, h, .32, y, { mat: m.areia, doors: 6, shelves: 1, label: 'armário aéreo do casal', fill: () => { for (const [q, n] of [[y + .02, 5], [y + h / 2 + .01, 4]]) for (let i = 0; i < 9; i++) dobradas(.2 + i * .295, q, .15, n, .22); } }));
