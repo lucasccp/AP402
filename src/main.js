@@ -3,7 +3,7 @@ import { mats, sky, vista, telas, ready, list } from './mats.js';
 import { construir, lights, emis, ROOMS, X, Z } from './casa.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import luzBin from './luz.bin'; import ambBin from './amb.bin'; import { Lampadas } from './luzes.js'; import { LightProbeGrid } from 'three/addons/lighting/LightProbeGrid.js';
-import { pass, mrt, output, normalView, velocity, screenUV, builtinAOContext, uniform, positionWorld, smoothstep, vec3, reflector, renderOutput, uv, vec4, cubeTexture, sRGBTransferOETF } from 'three/tsl';
+import { pass, mrt, output, normalView, velocity, screenUV, builtinAOContext, uniform, positionWorld, smoothstep, vec3, reflector, renderOutput, uv, vec4, cubeTexture, sRGBTransferOETF, mix, color } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
@@ -129,7 +129,8 @@ const shadows = () => scene.traverse(l => { if (l.isLight && l.castShadow) { l.s
 // ------------------------------------------------ espelhos
 const mirrors = [];
 function setupMirrors() {
-  if (st.simples) return; // no celular o espelho usa o reflexo capturado do cômodo
+  if (st.simples) { // no celular o reflexo vem da sala; no banho (sem vista para ela) fica um reflexo claro de parede
+    root.traverse(o => { if (!o.isMesh || o.material.name !== 'espelhoB') return; const nm = new THREE.MeshBasicNodeMaterial(); nm.colorNode = mix(color(0x8f9595), color(0xd5d9d8), smoothstep(5.9, 6.9, positionWorld.y.add(positionWorld.z))); nm.name = 'espelhoB'; o.material = o.userData.mat = nm; o.castShadow = false; }); return; }
   const def = { espelhoH: [[5.33, 1.22, ROOMS.k.zS - .0201], Math.PI], espelhoB: [[ROOMS.k.xEnt - .0301, 1.5, 4.85], -Math.PI / 2], espelhoC: [[ROOMS.k.xW0 + .0221, 1, 8.35], Math.PI / 2] };
   root.traverse(o => { const d = o.isMesh && def[o.material.name]; if (!d) return; const r = reflector({ resolutionScale: .6, bounces: false, generateMipmaps: false }); r.target.position.set(...d[0]); r.target.rotation.y = d[1]; scene.add(r.target);
     const nm = new THREE.MeshBasicNodeMaterial(); nm.colorNode = r.rgb.mul(.94); nm.name = o.material.name; o.material = o.userData.mat = nm; o.castShadow = false; mirrors.push(o); });
