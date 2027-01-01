@@ -35,7 +35,7 @@ async function init() {
   for (const a of actions) { a.cur = a.open ? 1 : 0; a.tgt = a.cur; if (a.kind !== 'custom') apply(a); }
   marca('bvh'); log('Acendendo as luzes…'); await tick(); setupLights(); setupMirrors(); setupPost(); resize(); addEventListener('resize', resize);
   for (const [g] of Object.entries(OPCOES)) setOpt(g, store.get('opt:' + g, OPCOES[g].ini), true);
-  fundos.dia = GERAR ? sky('dia') : await vista('vista_dia'); setHora('dia', true); montarUI(api, ctl); if (innerWidth <= 820) $('#painel').classList.add('min'); setModo('maquete', true);
+  fundos.dia = GERAR ? sky('dia') : await vista('vista_dia'); setHora('dia', true); montarUI(api, ctl); setModo('maquete', true);
   log('Preparando os cômodos…'); await tick(); pmrem = new THREE.PMREMGenerator(renderer); bakeAll(); marca('luz'); await tick(); { const p = camera.position.clone(), q = camera.quaternion.clone(); setModo('dentro', true); chegando = false; tw = null; fundo(); camera.position.set(4.9, 1.5, 3.6); camera.lookAt(1, 1.2, 2.6); camera.updateMatrixWorld();
     // desenha tudo uma vez, inclusive o que está fora de vista, para não travar ao entrar nos cômodos
     const fc = [], oc = []; scene.traverse(o => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; fc.push(o); } if (!o.visible && o.name.startsWith('opt:')) { o.visible = true; oc.push(o); } }); pipeline.render(); await gpuLivre(); await tick(); fc.forEach(o => { o.frustumCulled = true; }); oc.forEach(o => { o.visible = false; }); st.sala = null; setModo('maquete', true); camera.position.copy(p); camera.quaternion.copy(q); } pipeline.render(); marca('quadro'); await tick();
